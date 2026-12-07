@@ -46,7 +46,10 @@ def slugify(title: str) -> str:
 
 
 def new_item(root: Path, title: str) -> Path:
-    """Create ``docs/backlog/<kebab-slug>.md`` with a title and empty Problem and Outcome sections; never overwrite or create the directory."""
+    """Create ``docs/backlog/<kebab-slug>.md`` with a title and empty Problem and Outcome sections; never overwrite or create the directory.
+
+    The optional trailing ``## Notes`` section of SKILL.md's skeleton is deliberately omitted; add it by hand when needed.
+    """
     title = title.strip()
     path = root / "docs" / "backlog" / f"{slugify(title)}.md"
     if not path.parent.is_dir():
