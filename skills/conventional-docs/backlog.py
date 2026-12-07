@@ -26,9 +26,17 @@ def slugify(title: str) -> str:
     """Kebab-case ASCII slug of ``title``; raises ``ValueError`` when none can be built."""
     if "\n" in title or "\r" in title:
         raise ValueError(f"title {title!r} must be a single line")
-    ascii_title = (
-        unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    folded = "".join(
+        char
+        for char in unicodedata.normalize("NFKD", title)
+        if not unicodedata.combining(char)
     )
+    dropped = sorted({c for c in folded if not c.isascii() and not c.isspace()})
+    if dropped:
+        raise ValueError(
+            f"title {title!r} has characters that cannot be slugged: {''.join(dropped)}"
+        )
+    ascii_title = folded
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_title.lower()).strip("-")
     if not slug:
         raise ValueError(

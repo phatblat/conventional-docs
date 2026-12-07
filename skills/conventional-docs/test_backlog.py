@@ -16,6 +16,11 @@ class SlugifyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             backlog.slugify("日本語")
 
+    def test_rejects_mixed_title_instead_of_dropping_letters(self):
+        for title in ("Bjørn", "Straße"):
+            with self.assertRaises(ValueError, msg=title):
+                backlog.slugify(title)
+
     def test_rejects_multiline_title(self):
         with self.assertRaises(ValueError):
             backlog.slugify("one\ntwo")
