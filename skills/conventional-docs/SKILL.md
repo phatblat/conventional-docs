@@ -155,7 +155,9 @@ agent who checks sees it too.
 
 ### Listing and filing items with just
 
-To list and file Backlog items with `just backlog` in a project, install the bundled `backlog.just` module and `backlog.py` script as described in `references/backlog-just.md`.
+To list and file Backlog items with `just backlog` in a project, install the
+bundled `backlog.just` module and `backlog.py` script as described in
+`references/backlog-just.md`.
 
 ## Decisions
 
