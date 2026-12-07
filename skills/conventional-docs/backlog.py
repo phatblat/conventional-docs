@@ -46,10 +46,13 @@ def slugify(title: str) -> str:
 
 
 def new_item(root: Path, title: str) -> Path:
-    """Create ``docs/backlog/<kebab-slug>.md`` with a title and empty Problem and Outcome sections; never overwrite."""
+    """Create ``docs/backlog/<kebab-slug>.md`` with a title and empty Problem and Outcome sections; never overwrite or create the directory."""
     title = title.strip()
     path = root / "docs" / "backlog" / f"{slugify(title)}.md"
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.parent.is_dir():
+        raise FileNotFoundError(
+            f"{path.parent.relative_to(root)}/ does not exist; create it to adopt a Backlog"
+        )
     try:
         with path.open("x") as handle:
             handle.write(f"# {title}\n\n## Problem\n\n## Outcome\n")

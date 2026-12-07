@@ -27,9 +27,16 @@ class SlugifyTest(unittest.TestCase):
 
 
 class NewItemTest(unittest.TestCase):
+    def test_refuses_to_create_missing_backlog_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                backlog.new_item(Path(tmp), "Fix the thing")
+            self.assertFalse((Path(tmp) / "docs").exists())
+
     def test_writes_exact_skeleton_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "docs" / "backlog").mkdir(parents=True)
             path = backlog.new_item(root, "Fix the thing")
             self.assertEqual(path, root / "docs" / "backlog" / "fix-the-thing.md")
             self.assertEqual(path.read_text(), "# Fix the thing\n\n## Problem\n\n## Outcome\n")
@@ -39,6 +46,7 @@ class NewItemTest(unittest.TestCase):
     def test_list_returns_sorted_slugs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "docs" / "backlog").mkdir(parents=True)
             backlog.new_item(root, "Beta")
             backlog.new_item(root, "Alpha")
             self.assertEqual(backlog.list_items(root), ["alpha", "beta"])
