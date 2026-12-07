@@ -72,7 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "list":
-            print("\n".join(list_items(args.root)))
+            for slug in list_items(args.root):
+                print(slug)
         else:
             print(new_item(args.root, args.title).relative_to(args.root))
     except (ValueError, OSError) as error:
