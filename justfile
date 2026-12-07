@@ -179,11 +179,16 @@ site-build-check:
 
 # Check markdown files and the built site for broken links
 [group('tests')]
-test: test-markdown-links test-site-links
+test: test-markdown-links test-site-links test-backlog
 
 [group('tests')]
 test-markdown-links:
     bun x linkinator "*.md" "skills/**/*.md" "docs/**/*.md" --markdown
+
+# Run the backlog just module's unit tests
+[group('tests')]
+test-backlog:
+    cd skills/conventional-docs && PYTHONDONTWRITEBYTECODE=1 {{ mise }} python3 -m unittest test_backlog
 
 # Run the Rust test suite
 [group('tests')]
