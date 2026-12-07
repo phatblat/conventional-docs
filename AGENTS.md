@@ -10,7 +10,7 @@ pinned versions are the ones that execute.
 
 - `just deps` — install pinned tools and project dependencies
 - `just check` — the full gate: formatting, markdown lint, skill frontmatter, link check
-- `just test` — link check only
+- `just test` — link check plus the backlog module's Python unit tests
 - `just outdated` / `just upgrade` — report, then apply, tool and dependency updates
 
 ## Conventions
