@@ -1,0 +1,43 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import backlog
+
+
+class SlugifyTest(unittest.TestCase):
+    def test_kebab_cases_and_strips_punctuation(self):
+        self.assertEqual(backlog.slugify("  Add the `doc` command!  "), "add-the-doc-command")
+
+    def test_folds_accents_to_ascii(self):
+        self.assertEqual(backlog.slugify("Café déjà vu"), "cafe-deja-vu")
+
+    def test_rejects_title_without_ascii_alphanumerics(self):
+        with self.assertRaises(ValueError):
+            backlog.slugify("日本語")
+
+    def test_rejects_multiline_title(self):
+        with self.assertRaises(ValueError):
+            backlog.slugify("one\ntwo")
+
+
+class NewItemTest(unittest.TestCase):
+    def test_writes_exact_skeleton_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = backlog.new_item(root, "Fix the thing")
+            self.assertEqual(path, root / "docs" / "backlog" / "fix-the-thing.md")
+            self.assertEqual(path.read_text(), "# Fix the thing\n\n## Problem\n\n## Outcome\n")
+            with self.assertRaises(FileExistsError):
+                backlog.new_item(root, "Fix the thing")
+
+    def test_list_returns_sorted_slugs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            backlog.new_item(root, "Beta")
+            backlog.new_item(root, "Alpha")
+            self.assertEqual(backlog.list_items(root), ["alpha", "beta"])
+
+
+if __name__ == "__main__":
+    unittest.main()

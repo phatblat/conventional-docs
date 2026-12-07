@@ -1,12 +1,18 @@
 # Backlog just module
 
-The skill ships `backlog.just` and `backlog.py` beside `SKILL.md`: a `just` module that lists open items by priority (`just backlog` or `just backlog list <priority>`) and files a new one (`just backlog new "<title>" [priority]`). To adopt it in a repository whose justfile you control:
+The skill ships `backlog.just` and `backlog.py` beside `SKILL.md`: a `just` module that lists the slug of every open item (`just backlog` or `just backlog list`) and files a new one (`just backlog new "<title>"`). The listing carries no priority or status, because the convention forbids both; order is the Roadmap's.
 
-1. Copy `backlog.py` to `scripts/backlog.py` and `backlog.just` to `.config/just/backlog.just`. The module's `set working-directory := '../..'` assumes that location (repo root two levels up); adjust it if you place the file elsewhere.
+The module needs Python 3.8 or newer on `PATH` as `python3`, a dependency the rest of the skill, which is pure Markdown, does not have. `backlog.py` has no third-party imports.
+
+The module overlaps the planned `doc backlog new` command (see `docs/backlog/add-the-doc-backlog-commands.md`). It exists for repositories that adopt the convention without the `doc` binary; once `doc backlog` ships, prefer it, and keep the slug and skeleton rules here in step with it.
+
+To adopt it in a repository whose justfile you control:
+
+1. Copy `backlog.py` to `scripts/backlog.py` and `backlog.just` to `.config/just/backlog.just`. The module's `set working-directory := '../..'` and its use of `justfile_directory()` to find `scripts/backlog.py` assume that location (repo root two levels up); adjust both if you place the files elsewhere. The recipes pass the repo root to the script explicitly with `--root`, so the script never depends on the working directory.
 2. Import it from the project's `justfile` as a module, not with `import`, so its recipes live under the `backlog` namespace:
 
    ```just
-   # Lists open backlog items by priority and files new ones
+   # Lists open backlog items and files new ones
    [group('backlog')]
    mod backlog '.config/just/backlog.just'
 
