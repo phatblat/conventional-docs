@@ -188,7 +188,7 @@ test-markdown-links:
 # Run the backlog just module's unit tests
 [group('tests')]
 test-backlog:
-    cd skills/conventional-docs && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_backlog
+    cd skills/conventional-docs && PYTHONDONTWRITEBYTECODE=1 {{ mise }} python3 -m unittest test_backlog
 
 # Run the Rust test suite
 [group('tests')]
