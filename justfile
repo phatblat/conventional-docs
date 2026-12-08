@@ -90,6 +90,16 @@ unlink:
     done
 
 #
+# backlog group recipes
+#
+
+# Lists open backlog items and files new ones
+[group('backlog')]
+mod backlog 'skills/conventional-docs/backlog.just'
+
+alias bl := backlog
+
+#
 # checks group recipes
 #
 
