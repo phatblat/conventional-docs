@@ -9,8 +9,8 @@ license: MIT
 This skill is a trigger. It holds no procedure and no state: both live in the repository.
 
 1. Stop unless the owner invoked this skill by name in this turn.
-2. Confirm the current repository has `docs/runbooks/backlog-grooming.md`. If it does not, stop and say so; do not
-   improvise a procedure.
+2. Confirm the current repository has `docs/runbooks/backlog-grooming.md`. The repository authors that runbook; this
+   skill does not ship one. If it does not exist, stop and say so; do not improvise a procedure.
 3. Read the repository's `AGENTS.md`, then `docs/runbooks/backlog-grooming.md`, in full.
 4. Follow the runbook exactly, from its first step to its last. Where this skill, any other skill (including
    `grilling`) or your own habits differ from the runbook, the runbook wins.
