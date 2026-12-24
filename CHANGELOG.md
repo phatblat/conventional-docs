@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `What's different` section in `README.md` and on the site homepage, and a `What this convention adds` section in `CHARTER.md`, naming the three rules that distinguish the convention from the artifact set it assembles: a decision that freezes when review ends, lifetimes that expire as a commitment to delete, and net-zero `plan:`/`todo:` bookkeeping commits.
 - A `backlog.just` module and `backlog.py` script bundled with the `conventional-docs` skill, so a project can list and file Backlog items with `just backlog`; `references/backlog-just.md` covers installing it.
 - The website is published to GitHub Pages at <https://phatblat.github.io/conventional-docs/> on every push to `main`.
+- A social preview image for links to the website.
 
 ### Changed
 
