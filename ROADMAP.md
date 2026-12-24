@@ -13,8 +13,7 @@ the agent skill and Claude Code plugin published from this repo.
 
 ## Convention
 
-- [Narrow the docs-only patch release rule](docs/backlog/narrow-the-docs-only-release-rule.md)
-- [State a release rule for every custom event type](docs/backlog/state-release-rules-for-custom-event-types.md)
+- [Recognize bang breaking changes in releases](docs/backlog/recognize-bang-breaking-changes-in-releases.md)
 - [Decide how agents claim a backlog item](docs/backlog/decide-how-agents-claim-a-backlog-item.md)
 
 ## doc
