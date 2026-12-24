@@ -4,7 +4,15 @@
     [
       "@semantic-release/commit-analyzer",
       {
-        "releaseRules": [{ "type": "docs", "release": "patch" }]
+        "releaseRules": [
+          { "type": "docs", "release": false },
+          { "type": "decision", "release": false },
+          { "type": "deploy", "release": false },
+          { "type": "plan", "release": false },
+          { "type": "release", "release": false },
+          { "type": "todo", "release": false },
+          { "breaking": true, "release": "major" }
+        ]
       }
     ],
     "./scripts/semantic-release-unreleased.mjs",
