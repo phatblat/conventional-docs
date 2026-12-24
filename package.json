@@ -2,6 +2,7 @@
   "name": "conventional-docs",
   "version": "0.0.0-development",
   "description": "A predictable shape for a repository's docs, the way Conventional Commits standardized commit messages.",
+  "homepage": "https://phatblat.github.io/conventional-docs/",
   "license": "MIT",
   "author": "Ben Chatelain",
   "type": "module",

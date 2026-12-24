@@ -14,7 +14,9 @@ live, and leaves what it says to whatever standard already owns that content.
 `README.md`, the license file, and `CITATION.cff` are the ring's root-only
 members: GitHub's "Cite this repository" feature reads `CITATION.cff` from
 the default branch root only, and the license and `README.md` have the same
-single-location expectation. `CHANGELOG.md` and `AGENTS.md` are **not**
+single-location expectation. Their consumers — registries, GitHub, coding
+agents — look only at the root, and several of them don't go through a
+filesystem that could follow a link. `CHANGELOG.md` and `AGENTS.md` are **not**
 adjacent files — they are artifacts this convention itself defines and binds
 to the root; see [Artifacts](../artifacts/).
 
@@ -63,7 +65,7 @@ documents that do.
   of conduct text this convention's [standards pack](../doc/#standards-pack)
   vendors.
 - **[Citation File Format](https://citation-file-format.github.io/)** — the
-  `CITATION.cff` schema.
+  `CITATION.cff` schema, version 1.2.0.
 - **[SPDX](https://spdx.org/licenses/)** / **[REUSE](https://reuse.software/)** —
   license identifiers and, for REUSE, the `LICENSES/<SPDX>.txt` layout.
 - **[GitHub: community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions)** —

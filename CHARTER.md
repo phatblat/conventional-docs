@@ -45,8 +45,8 @@ Each SDLC phase ends by writing the artifact the next phase reads.
 | Operation       | what to do when _x_ fires                  | Runbook             |
 | Incident review | what broke and what was learned            | Incident            |
 
-Every row is an artifact already defined in [README.md](README.md) — the
-Charter introduces no new document type, it names the handoff each one
+Every row is an artifact already defined in the
+[specification](site/content/spec/next/index.md) — the Charter introduces no new document type, it names the handoff each one
 carries. The phase list is a shape, not a workflow: a project that has no
 operation phase simply has no runbooks.
 
@@ -184,20 +184,20 @@ credentials — and every actor on that branch sees exactly the same context.
 
 Where this project keeps its own artifacts.
 
-| Artifact  | Location          | Notes                                                                |
-| --------- | ----------------- | -------------------------------------------------------------------- |
-| Charter   | `CHARTER.md`      | this file                                                            |
-| Design    | —                 | the convention is the product; its spec is `README.md` and the skill |
-| Decisions | `docs/decisions/` | in use                                                               |
-| Roadmap   | `ROADMAP.md`      | the ordered index over `docs/backlog/`                               |
-| Backlog   | `docs/backlog/`   | in use                                                               |
-| Plan      | —                 | written per branch as `PLAN.md`, deleted at `plan: done`             |
-| Runbooks  | —                 | not used                                                             |
-| Incidents | —                 | not used                                                             |
-| Todo      | —                 | written per branch as `TODO.md`, deleted at `todo: clear`            |
+| Artifact  | Location          | Notes                                                             |
+| --------- | ----------------- | ----------------------------------------------------------------- |
+| Charter   | `CHARTER.md`      | this file                                                         |
+| Design    | —                 | the convention is the product; its spec is the site and the skill |
+| Decisions | `docs/decisions/` | in use                                                            |
+| Roadmap   | `ROADMAP.md`      | the ordered index over `docs/backlog/`                            |
+| Backlog   | `docs/backlog/`   | in use                                                            |
+| Plan      | —                 | written per branch as `PLAN.md`, deleted at `plan: done`          |
+| Runbooks  | —                 | not used                                                          |
+| Incidents | —                 | not used                                                          |
+| Todo      | —                 | written per branch as `TODO.md`, deleted at `todo: clear`         |
 
 The Design row's claim is the repo's stated split (see `AGENTS.md`):
-`README.md` is the human-facing spec and rationale, and
+`site/content/` is the human-facing spec, with `README.md` as its overview, and
 `skills/conventional-docs/SKILL.md` is the agent-facing procedure, so a
 separate `DESIGN.md` here would only duplicate them.
 
@@ -213,7 +213,8 @@ status line); the reference implementation is the agent skill and Claude Code
 plugin published from this repo.
 
 - What is next: [ROADMAP.md](ROADMAP.md)
-- The convention itself: [README.md](README.md)
+- The convention itself: [the website](https://phatblat.github.io/conventional-docs/),
+  overviewed in [README.md](README.md)
 - The agent procedure: [skills/conventional-docs/SKILL.md](skills/conventional-docs/SKILL.md)
 
 What this convention is not (user documentation, a tool) is answered in

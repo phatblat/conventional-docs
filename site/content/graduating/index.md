@@ -18,7 +18,8 @@ Small repos keep everything as `UPPERCASE.md` at the root. Move a document to
 
 Graduate in a single commit: move the file, rewrite every inbound link, and
 update the Charter's `## Artifacts` section — all in that commit. No stub
-files at the old path, and no mirrors in either direction. A link check in CI
+files at the old path (one exception: see Decisions specifically below), and no
+mirrors in either direction. A link check in CI
 catches anything the commit missed.
 
 ## Decomposing a Roadmap into a Backlog
@@ -37,7 +38,12 @@ kebab-case slug of its title — from the very first decision, whether or not
 the rest of the repository has graduated. The id is fixed at creation and is
 never re-dated, renumbered, or renamed. For `adr-tools` compatibility, add a
 root `.adr-dir` file containing `docs/decisions`; MADR already defaults to
-this path.
+this path. That file points tools that only need the location —
+`adr list`, `adr generate` — at it, but `adr new` allocates the next
+sequential number, so records are copied from the skeleton instead. The one
+exception to "no stub files" is renaming a numbered decision log to dated ids,
+which leaves a redirect at each old filename; the `conventional-docs` skill
+has the procedure.
 
 ## Plan and Todo never graduate
 

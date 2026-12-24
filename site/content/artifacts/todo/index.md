@@ -17,7 +17,15 @@ Where this branch's work left off.
 `TODO.md` is a cache of the list an agent or contributor is already keeping,
 never a source and never a backlog. It carries the identity and revision of
 its source — the session id and the time the list was taken — so a reader can
-tell a live cache from one whose session is gone.
+tell a live cache from one whose session is gone. A committed list is a rollback point, and a pushed one survives the machine.
+
+A `plan:` or `todo:` commit touches only its own artifact: `plan: start` adds
+`PLAN.md` and `plan: done` deletes it, `todo: sync` writes `TODO.md` and
+`todo: clear` deletes it. That is what makes the bookkeeping disposable —
+dropping every one of those commits from a branch leaves the tree exactly as
+it was, and a squash merge erases them for free. A commit that mixes one of
+these files with real work cannot be dropped, so it is not one of these
+events.
 
 ## Skeleton
 

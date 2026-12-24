@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Backlog artifact — one work item per file at `docs/backlog/<slug>.md`, deleted by the change that implements it — as the second remedy for a Roadmap that has outgrown one file (`2026-09-18-graduate-the-roadmap-into-a-backlog`).
 - A `What's different` section in `README.md` and on the site homepage, and a `What this convention adds` section in `CHARTER.md`, naming the three rules that distinguish the convention from the artifact set it assembles: a decision that freezes when review ends, lifetimes that expire as a commitment to delete, and net-zero `plan:`/`todo:` bookkeeping commits.
 - A `backlog.just` module and `backlog.py` script bundled with the `conventional-docs` skill, so a project can list and file Backlog items with `just backlog`; `references/backlog-just.md` covers installing it.
-- The website is published to GitHub Pages at `https://phatblat.github.io/conventional-docs/` on every push to `main`.
+- The website is published to GitHub Pages at <https://phatblat.github.io/conventional-docs/> on every push to `main`.
 
 ### Changed
 
@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The site now documents the four-state decision lifecycle (draft, proposed, accepted, rejected) with its append-only `## Errata` tail, and the `[Unreleased]` changelog rules, replacing the removed Changes artifact and `.changes/` fragments.
 - A graduated Roadmap is the ordered index over `docs/backlog/`, linking each item instead of describing it; this project's own `ROADMAP.md` is now that index.
 - `docs:` commits no longer cut a patch release, and `decision:`, `deploy:`, `plan:`, `release:`, and `todo:` are release-neutral by an explicit rule (`2026-12-24-state-a-release-rule-for-every-commit-type`).
+- `README.md` links the website and points to it for the artifact details and related efforts instead of duplicating them.
 
 ### Removed
 

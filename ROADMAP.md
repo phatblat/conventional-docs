@@ -29,5 +29,4 @@ the agent skill and Claude Code plugin published from this repo.
 
 ## Site
 
-- [Add the site URL and badge at go-live](docs/backlog/add-the-site-url-and-badge-at-go-live.md)
 - [Add a social preview image](docs/backlog/add-a-social-preview-image.md)

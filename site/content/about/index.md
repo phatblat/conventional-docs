@@ -50,3 +50,10 @@ convention governs its own specification.
   discarded at merge.
 - **[Diátaxis](https://diataxis.fr/)** — how to organize user documentation;
   complementary, not overlapping.
+- **[Contributor Covenant](https://www.contributor-covenant.org/)**,
+  **[Citation File Format](https://citation-file-format.github.io/)**,
+  **[SPDX](https://spdx.org/licenses/)** / **[REUSE](https://reuse.software/)**,
+  and **[GitHub's community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions)** —
+  the standards that own the content of the
+  [adjacent-files](../adjacent/index.md) ring. Conventional Docs places
+  these; it does not restate what they say.
