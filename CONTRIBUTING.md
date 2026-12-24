@@ -15,7 +15,9 @@ This project's documentation follows
 3. **Commit.** Commits follow
    [Conventional Commits](https://www.conventionalcommits.org/). Lifecycle
    transitions are announced as `decision:`, `plan:`, `todo:`, `release:`,
-   and `deploy:` commits.
+   and `deploy:` commits. `docs:` never cuts a release; a change to the
+   published convention text (the root `*.md` files and `skills/`) that users should get is
+   a `fix:` or `feat:`.
 4. **Announce.** A notable user-facing change adds its line to
    `CHANGELOG.md`'s `## [Unreleased]` section in the same pull request as the
    change.

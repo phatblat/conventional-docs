@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The "no required CI check, no required generator" wording now recommends both as checkpoints and integration points, without making them mandatory.
 - The site now documents the four-state decision lifecycle (draft, proposed, accepted, rejected) with its append-only `## Errata` tail, and the `[Unreleased]` changelog rules, replacing the removed Changes artifact and `.changes/` fragments.
 - A graduated Roadmap is the ordered index over `docs/backlog/`, linking each item instead of describing it; this project's own `ROADMAP.md` is now that index.
+- `docs:` commits no longer cut a patch release, and `decision:`, `deploy:`, `plan:`, `release:`, and `todo:` are release-neutral by an explicit rule (`2026-12-24-state-a-release-rule-for-every-commit-type`).
 
 ### Removed
 
