@@ -128,6 +128,26 @@ for (const dir of dirs) {
   ) {
     fail(file, 'disable-model-invocation must be a boolean');
   }
+
+  const sidecar = path.join(skillDir, 'agents', 'openai.yaml');
+  const sidecarContent = await readFile(sidecar, 'utf8').catch(() => null);
+  if (sidecarContent !== null) {
+    let parsed;
+    try {
+      parsed = Bun.YAML.parse(sidecarContent);
+    } catch (error) {
+      fail(sidecar, `invalid YAML: ${error.message}`);
+      continue;
+    }
+    const implicit = parsed?.policy?.allow_implicit_invocation;
+    const manualOnly = frontmatter['disable-model-invocation'] === true;
+    if (implicit !== undefined && implicit === manualOnly) {
+      fail(
+        sidecar,
+        `policy.allow_implicit_invocation (${implicit}) disagrees with disable-model-invocation (${frontmatter['disable-model-invocation'] ?? 'unset'}) in SKILL.md`,
+      );
+    }
+  }
 }
 
 if (hasErrors) {
