@@ -10,6 +10,7 @@ const ALLOWED_KEYS = new Set([
   'compatibility',
   'metadata',
   'allowed-tools',
+  // Claude Code extension, not part of the Agent Skills spec.
   'disable-model-invocation',
 ]);
 
