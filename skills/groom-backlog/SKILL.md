@@ -2,6 +2,7 @@
 name: groom-backlog
 description: "Groom this repository's backlog with the owner: merge duplicates, re-prioritize, delete stale items, document dependencies, split items to unblock work, and grill the owner on risks and designs. Runs only when the owner invokes /groom-backlog in a repo that has docs/runbooks/backlog-grooming.md."
 license: MIT
+disable-model-invocation: true
 ---
 
 # Groom backlog
