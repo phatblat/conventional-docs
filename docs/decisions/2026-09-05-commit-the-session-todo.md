@@ -161,3 +161,5 @@ moves with the rest of the vocabulary.
   which adds the Backlog artifact; clause 9's rename advice applies to a
   single-file durable backlog, while a directory of per-item files is a
   Backlog.
+- 2026-12-24: The release-rule cleanup deferred in Consequences is decided by
+  [2026-12-24-state-a-release-rule-for-every-commit-type](./2026-12-24-state-a-release-rule-for-every-commit-type.md).

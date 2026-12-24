@@ -83,3 +83,9 @@ users until a later `fix:` or `feat:` does.
   — deferred stating a rule for each custom type.
 - [commit-analyzer `releaseRules`](https://github.com/semantic-release/commit-analyzer#releaserules)
   — rule matching and precedence.
+
+## Errata
+
+- 2026-12-24: The Assumptions' "the later one wins" is imprecise: the analyzer
+  keeps the highest release type among the matching rules, and a later rule
+  replaces an earlier `release: false`. Clause 2's ordering is unaffected.
