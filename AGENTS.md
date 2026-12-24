@@ -33,6 +33,8 @@ pinned versions are the ones that execute.
 - The operational rules for this project's own convention live in
   `skills/conventional-docs/SKILL.md`. Read it before creating or editing any
   Charter, Design, Decisions, Roadmap, Plan, Todo, or `CHANGELOG.md` artifact.
-  `README.md` is the human-facing spec and rationale; the skill is the
-  agent-facing procedure, so a change to the convention updates both in the
-  same commit.
+  The website under `site/content/` is the human-facing spec
+  (`site/content/spec/next/index.md` is normative) and `README.md` is its
+  overview; the skill is the agent-facing procedure, so a change to the
+  convention updates the site and the skill in the same commit, and `README.md`
+  when the overview states what changed.

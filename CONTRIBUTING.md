@@ -33,6 +33,7 @@ command surface — prefer adding a recipe over documenting a raw command.
 Run `just check` before opening a pull request: it formats, lints markdown
 and Rust, checks skill frontmatter, and runs the Rust test suite and the
 site's link check. Formatting is owned by the formatter (`just format`);
-never hand-format. `README.md` and
+never hand-format. The website under `site/content/` and
 `skills/conventional-docs/SKILL.md` describe the same convention from two
-audiences and move together in the same commit whenever one changes.
+audiences and move together in the same commit whenever one changes;
+`README.md` is the overview and changes with them when it states what changed.
