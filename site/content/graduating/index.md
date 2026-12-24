@@ -18,7 +18,8 @@ Small repos keep everything as `UPPERCASE.md` at the root. Move a document to
 
 Graduate in a single commit: move the file, rewrite every inbound link, and
 update the Charter's `## Artifacts` section — all in that commit. No stub
-files at the old path, and no mirrors in either direction. A link check in CI
+files at the old path (one exception: see Decisions specifically below), and no
+mirrors in either direction. A link check in CI
 catches anything the commit missed.
 
 ## Decomposing a Roadmap into a Backlog

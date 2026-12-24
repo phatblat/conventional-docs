@@ -45,8 +45,8 @@ Each SDLC phase ends by writing the artifact the next phase reads.
 | Operation       | what to do when _x_ fires                  | Runbook             |
 | Incident review | what broke and what was learned            | Incident            |
 
-Every row is an artifact already defined in the [specification](site/content/spec/next/index.md) — the
-Charter introduces no new document type, it names the handoff each one
+Every row is an artifact already defined in the
+[specification](site/content/spec/next/index.md) — the Charter introduces no new document type, it names the handoff each one
 carries. The phase list is a shape, not a workflow: a project that has no
 operation phase simply has no runbooks.
 
@@ -213,7 +213,8 @@ status line); the reference implementation is the agent skill and Claude Code
 plugin published from this repo.
 
 - What is next: [ROADMAP.md](ROADMAP.md)
-- The convention itself: [the website](https://phatblat.github.io/conventional-docs/), overviewed in [README.md](README.md)
+- The convention itself: [the website](https://phatblat.github.io/conventional-docs/),
+  overviewed in [README.md](README.md)
 - The agent procedure: [skills/conventional-docs/SKILL.md](skills/conventional-docs/SKILL.md)
 
 What this convention is not (user documentation, a tool) is answered in
