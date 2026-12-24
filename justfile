@@ -183,6 +183,11 @@ site-build:
 site-build-check:
     {{ hugo }} --minify --baseURL "/" --destination public-check
 
+# Render the social preview image from its SVG source
+[group('site')]
+site-og:
+    {{ mise }} resvg --width 1200 --height 630 site/assets/og.svg site/static/og.png
+
 #
 # tests group recipes
 #
