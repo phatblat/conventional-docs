@@ -29,8 +29,6 @@ the agent skill and Claude Code plugin published from this repo.
 
 ## Site
 
-- [Pick the site style](docs/backlog/pick-the-site-style.md)
 - [Enable GitHub Pages](docs/backlog/enable-github-pages.md)
 - [Add the site URL and badge at go-live](docs/backlog/add-the-site-url-and-badge-at-go-live.md)
 - [Add a social preview image](docs/backlog/add-a-social-preview-image.md)
-- [Point the site at a custom domain](docs/backlog/point-the-site-at-a-custom-domain.md)
