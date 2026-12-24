@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The five code samples on the Quickstart page now use the `details` shortcode.
 - Every mention of Keep a Changelog on the site now links to the pinned `2.0.0` version (`https://keepachangelog.com/en/2.0.0/`).
 - The artifacts table (homepage and `/artifacts/`) now lists the six root-capable artifacts first, then the four that live only under `docs/`, each group ordered by where it falls in the Charter's lifecycle phases.
+- `docs:` commits no longer cut a patch release, and `decision:`, `deploy:`, `plan:`, `release:`, and `todo:` are release-neutral by an explicit rule (`2026-12-24-state-a-release-rule-for-every-commit-type`).
 - The spec page now links to `Artifacts` and `Example` instead of duplicating their tables and file trees.
 - The site now ships a single Doks theme; the preview theme switcher, FixIt, and Hugoplate styles are gone.
 - The "Where does this go?" nav item, hero button, and card are now labeled `wheredoc`.
