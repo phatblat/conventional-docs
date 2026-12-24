@@ -26,7 +26,3 @@ the agent skill and Claude Code plugin published from this repo.
 - [Add the doc backlog commands](docs/backlog/add-the-doc-backlog-commands.md)
 - [Build doc for linux and windows](docs/backlog/build-doc-for-linux-and-windows.md)
 - [Ship doc binaries from a tag job](docs/backlog/ship-doc-binaries-from-a-tag-job.md)
-
-## Site
-
-- [Add a social preview image](docs/backlog/add-a-social-preview-image.md)
