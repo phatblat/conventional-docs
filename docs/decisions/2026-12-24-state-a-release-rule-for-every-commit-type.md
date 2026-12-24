@@ -19,7 +19,7 @@ documentation tweak to a draft convention would cut another patch release.
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
