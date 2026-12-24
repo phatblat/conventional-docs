@@ -10,6 +10,7 @@ const ALLOWED_KEYS = new Set([
   'compatibility',
   'metadata',
   'allowed-tools',
+  'disable-model-invocation',
 ]);
 
 let hasErrors = false;
@@ -118,6 +119,13 @@ for (const dir of dirs) {
     typeof frontmatter['allowed-tools'] !== 'string'
   ) {
     fail(file, 'allowed-tools must be a string');
+  }
+
+  if (
+    frontmatter['disable-model-invocation'] !== undefined &&
+    typeof frontmatter['disable-model-invocation'] !== 'boolean'
+  ) {
+    fail(file, 'disable-model-invocation must be a boolean');
   }
 }
 
