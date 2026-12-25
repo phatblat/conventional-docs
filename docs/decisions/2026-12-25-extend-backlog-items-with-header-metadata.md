@@ -55,14 +55,14 @@ An opt-in structured header block (`Priority:`, `Size:`, `After:`, `Decision:`) 
 5. **Size (`Size:`).** Optional per item: `S` (1 point), `M` (2 points), or `L` (6 points). Work larger than `L` SHOULD be split into multiple items. An item without a `Size:` line is unsized (such as research, unrefined, or owner-only items) and is excluded from automated queue selection.
 6. **Dependencies (`After:`).** Optional on a sized item (invalid on an unsized item): a comma-separated list of open Backlog item slugs (indented continuation lines permitted) that must be completed and deleted before this item becomes eligible. An `After:` entry that is empty, duplicated, self-referential, absent from `docs/backlog/`, or part of a dependency cycle is invalid. Deleting an item MUST remove its slug from every dependent item's `After:` line (removing the `After:` line if it becomes empty) in the same pull request.
 7. **Decision gate (`Decision:`).** Optional on a sized item (invalid on an unsized item): either `none` (no Decision threshold applies) or a relative link `[<id>](../decisions/<id>.md)` to an existing decision record whose `## Status` section carries one of the four canonical status sentences (`draft`, `proposed`, `accepted`, `rejected`).
-8. **Derived readiness state.** A sized item's state is computed deterministically from its header and the repository tree (never stored as a mutable `Status:` field):
+8. **Derived readiness state.** An item's derived state is computed deterministically from its header and the repository tree (never stored as a mutable `Status:` field). `invalid: <reason>` applies to any item (sized or unsized); the remaining states apply to sized items:
    - `invalid: <reason>` when any header, link, or graph invariant fails;
    - `waits on <n>` when `After:` names `<n>` open items;
    - `needs decision` when `Decision:` is omitted;
    - `ready` when `Decision:` is `none` or links an `accepted` decision;
    - `decision <status>` when `Decision:` links a `draft`, `proposed`, or `rejected` decision.
 9. **Tooling surface.** The bundled `backlog` module (`skills/conventional-docs/backlog.just` and `backlog.py`, and future `doc backlog` commands) supports:
-   - `list [priority]` — groups items by priority (`Urgent` first, invalid last), displays `[<Size> <n>pt <state>]` for sized items, and prints a `Sized:` / `ready:` item and point summary when any item is sized;
+   - `list [priority]` — groups items by priority (`Urgent` first, invalid last), displays `[<Size> <n>pt <state>]` for sized items and `[invalid: <reason>]` for invalid unsized items, and prints a `Sized:` / `ready:` item and point summary when any item is sized;
    - `new <title> [priority] [size]` — writes the skeleton with `Priority:` (defaulting to `Unprioritized`) and optional `Size:`;
    - `next <points> [skip...]` — exits non-zero if any item has validation errors or any `skip` slug is unknown; otherwise prints `<slug> <Size> <points>` for the first `ready` item (ordered by priority, then slug) whose points fit `points` and whose slug is not in `skip`, or `none`.
 
