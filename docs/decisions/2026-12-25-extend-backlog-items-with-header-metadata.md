@@ -48,7 +48,7 @@ An opt-in structured header block (`Priority:`, `Size:`, `After:`, `Decision:`) 
    ## Outcome
    ```
 
-   Every non-blank line in the header region MUST be one of those four keys or an indented continuation of an `After:` line. An unrecognized header line is a validation error so mistyped keys fail loudly rather than silently disappearing.
+   Every non-blank line in the header region MUST be one of those four keys or an indented continuation of an `After:` line. Each key may appear at most once; duplicate keys, out-of-order keys, and unrecognized header lines are validation errors so mistakes fail loudly rather than silently disappearing.
 
 3. **Priority (`Priority:`).** Every item in an adopting repository carries exactly one `Priority:` line whose value is one of `Urgent`, `High`, `Medium`, `Low`, or `Unprioritized` (the default when filing without an explicit priority). Missing or duplicate `Priority:` lines are invalid.
 4. **Themes-only Roadmap.** When a repository adopts `Priority:` on Backlog items, its Roadmap (`ROADMAP.md` or `docs/roadmap.md`) ceases to be a link index over `docs/backlog/`. It either lists ordered high-level themes and links no Backlog items, or is omitted until the repository needs theme-level ordering (relaxing clause 2 of `2026-09-18-graduate-the-roadmap-into-a-backlog` for adopting repositories). Filing, reprioritizing, or deleting a Backlog item touches only that item's file.
