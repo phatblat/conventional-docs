@@ -4,6 +4,8 @@
 
 This decision extends
 [2026-09-05-commit-the-session-todo](./2026-09-05-commit-the-session-todo.md).
+This decision is extended by
+[2026-12-25-extend-backlog-items-with-header-metadata](./2026-12-25-extend-backlog-items-with-header-metadata.md).
 
 The convention's second graduation trigger — "the document has outgrown a
 single file: it needs siblings, status, or structure" — has exactly one
